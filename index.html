@@ -1,0 +1,41 @@
+<script>
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+
+  let noScale = 1;
+  let yesScale = 1;
+
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    noScale -= 0.15;
+    yesScale += 0.15;
+
+    if (noScale <= 0) {
+      noBtn.style.display = "none";
+    } else {
+      noBtn.style.transform = `scale(${noScale})`;
+    }
+
+    yesBtn.style.transform = `scale(${yesScale})`;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        font-family: Arial;
+        text-align:center;
+      ">
+        <h1 style="color:#e6005c;font-size:3em;">
+          💖 ¡Sabía que dirías que sí! 💖<br>
+          Feliz San Valentín 🥰
+        </h1>
+      </div>
+    `;
+  });
+</script>
